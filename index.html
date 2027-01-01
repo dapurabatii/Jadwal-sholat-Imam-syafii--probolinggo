@@ -20,11 +20,12 @@ h2{font-size:3vh;color:#fff;background-color:#122650;background-image:url("data:
 .tengah,.kanan{padding:2vh 0 1.5vh}
 #jadwal{flex:1;display:flex;flex-direction:column;justify-content:space-evenly}
 .row{position:relative;display:flex;align-items:center;gap:.7vw;padding:1.2vh .7vw;border-radius:14px;color:#17211b;border:2px solid transparent;width:100%;transition:padding .6s ease,width .6s ease,background-color .6s ease,border-color .6s ease}
-.row .nama,.row .waktu,.row .ikon{transition:font-size .6s ease}
+.row .nama,.row .waktu,.row .ikon,.row .iqamahJam{transition:font-size .6s ease}
 .row .ikon{font-size:3.4vh;width:3.6vw;text-align:center;color:#6d5510}
 .row .namaWaktu{display:flex;flex-direction:column;line-height:1.15}
 .row .nama{font-size:2.7vh}
 .row .waktu{font-size:4.2vh;font-weight:bold}
+.row .iqamahJam{font-size:2vh;color:#6d5510;min-height:2.3vh;white-space:nowrap}
 .row.aktif{background-color:#122650;background-image:radial-gradient(ellipse 90% 65% at 32% 18%,rgba(255,255,255,.38),rgba(255,255,255,.08) 45%,transparent 70%),linear-gradient(180deg,rgba(255,255,255,.16),transparent 38%,rgba(0,0,0,.22)),url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%2756%27%20height%3D%2756%27%20viewBox%3D%270%200%2056%2056%27%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%23d9b45b%27%20stroke-opacity%3D%270.30%27%20stroke-width%3D%271.3%27%3E%3Crect%20x%3D%2715%27%20y%3D%2715%27%20width%3D%2726%27%20height%3D%2726%27%2F%3E%3Crect%20x%3D%2715%27%20y%3D%2715%27%20width%3D%2726%27%20height%3D%2726%27%20transform%3D%27rotate%2845%2028%2028%29%27%2F%3E%3Ccircle%20cx%3D%2728%27%20cy%3D%2728%27%20r%3D%274.5%27%2F%3E%3C%2Fg%3E%3Cg%20fill%3D%27%23d9b45b%27%20fill-opacity%3D%270.35%27%3E%3Cpath%20d%3D%27M28%2024.5%20L31.5%2028%20L28%2031.5%20L24.5%2028%20Z%27%2F%3E%3Ccircle%20cx%3D%270%27%20cy%3D%270%27%20r%3D%272.2%27%2F%3E%3Ccircle%20cx%3D%2756%27%20cy%3D%270%27%20r%3D%272.2%27%2F%3E%3Ccircle%20cx%3D%270%27%20cy%3D%2756%27%20r%3D%272.2%27%2F%3E%3Ccircle%20cx%3D%2756%27%20cy%3D%2756%27%20r%3D%272.2%27%2F%3E%3Cpath%20d%3D%27M28%200%20L31%203%20L28%206%20L25%203%20Z%27%2F%3E%3Cpath%20d%3D%27M28%2050%20L31%2053%20L28%2056%20L25%2053%20Z%27%2F%3E%3Cpath%20d%3D%27M0%2028%20L3%2025%20L6%2028%20L3%2031%20Z%27%2F%3E%3Cpath%20d%3D%27M50%2028%20L53%2025%20L56%2028%20L53%2031%20Z%27%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");background-size:100% 100%,100% 100%,56px 56px;color:#fff;border:2px solid #c9a227;text-shadow:0 1px 3px rgba(0,0,0,.55)}
 .row.aktif .ikon{color:#f2c94c}
 /* Shalat berikutnya tampil lebih besar */
@@ -32,6 +33,7 @@ h2{font-size:3vh;color:#fff;background-color:#122650;background-image:url("data:
 .row.aktif .ikon{font-size:4.6vh}
 .row.aktif .nama{font-size:3.9vh;font-weight:bold;letter-spacing:.5px}
 .row.aktif .waktu{font-size:6.2vh;color:#f2c94c;line-height:1.05}
+.row.aktif .iqamahJam{font-size:2.7vh;color:#fff6dd;font-weight:bold}
 /* Tengah: jam analog */
 .tengah{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.2vh;min-height:0}
 .analogWrap{position:relative;width:min(34vw,58vh);height:min(34vw,58vh)}
@@ -299,6 +301,9 @@ var NAMA=[["subuh","Subuh","\u263E"],["syuruq","Syuruq","\u2600"],["dzuhur","Dzu
 function fmt(jamDesimal){var m=Math.round(jamDesimal*60)%1440;if(m<0)m+=1440;
 var h=Math.floor(m/60),mm=m%60;return (h<10?"0":"")+h+":"+(mm<10?"0":"")+mm}
 function keMenit(j){return Math.round(j*60)+Number(cfg.koreksi||0)}
+// Keterangan jam iqamah per baris jadwal; Syuruq tanpa iqamah.
+function teksIqamah(key,menitAdzan){if(cfg.iq[key]===undefined)return "";
+return "Iqamah "+fmt((menitAdzan+Number(cfg.iq[key]))/60)}
 function hijriManual(now){
 var bulanH=["Muharram","Safar","Rabiulawal","Rabiulakhir","Jumadilawal","Jumadilakhir","Rajab","Syaban","Ramadhan","Syawal","Zulkaidah","Zulhijah"];
 var jd=Math.floor(Date.UTC(now.getFullYear(),now.getMonth(),now.getDate())/864e5)+2440589;
@@ -366,7 +371,8 @@ var html="";
 for(var j=0;j<NAMA.length;j++){var kk=NAMA[j][0];
 html+='<div class="row'+(kk===berikut.key?" aktif":"")+'"><span class="ikon">'+NAMA[j][2]+
 '</span><span class="namaWaktu"><span class="nama">'+NAMA[j][1]+
-'</span><span class="waktu">'+fmt(keMenit(jd[kk])/60)+"</span></span></div>"}
+'</span><span class="waktu">'+fmt(keMenit(jd[kk])/60)+
+'</span><span class="iqamahJam">'+teksIqamah(kk,keMenit(jd[kk]))+"</span></span></div>"}
 document.getElementById("jadwal").innerHTML=html}
 
 function putarJarum(){
@@ -433,5 +439,5 @@ isya:Number(document.getElementById("iqIsya").value)||0};
 cfg=migrasiCfg(cfg);
 try{localStorage.setItem("jadwalShalatTV",JSON.stringify(cfg))}catch(e){}
 panel.style.display="none";render();mulaiBg()}}
-if(typeof module!=="undefined"&&module.exports){module.exports={DEFAULT:DEFAULT,migrasiCfg:migrasiCfg,pengumumanBawaanLama:pengumumanBawaanLama,hitungJadwal:hitungJadwal,KAJIAN:KAJIAN,pekanKe:pekanKe,kajianPada:kajianPada,kajianBerikutnya:kajianBerikutnya,kajianMendatang:kajianMendatang,teksKajianBerjalan:teksKajianBerjalan}}
+if(typeof module!=="undefined"&&module.exports){module.exports={DEFAULT:DEFAULT,migrasiCfg:migrasiCfg,pengumumanBawaanLama:pengumumanBawaanLama,hitungJadwal:hitungJadwal,KAJIAN:KAJIAN,pekanKe:pekanKe,kajianPada:kajianPada,kajianBerikutnya:kajianBerikutnya,kajianMendatang:kajianMendatang,teksKajianBerjalan:teksKajianBerjalan,teksIqamah:teksIqamah}}
 </script></body></html>
