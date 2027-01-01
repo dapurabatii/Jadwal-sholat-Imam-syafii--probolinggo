@@ -26,6 +26,11 @@ h2{font-size:3.2vh;color:#14201a;margin-bottom:1.6vh;text-align:center}
 .info{font-size:2.9vh;line-height:1.5;white-space:pre-wrap;color:#17211b;background:rgba(255,255,255,.36);text-shadow:0 1px 6px rgba(255,255,255,.85)}
 .infoWrap{display:flex;flex-direction:column;gap:1.5vw;min-height:0}.infoWrap .info{flex:1;overflow:hidden}
 .info h2{text-align:left}
+.kajianLabel{font-size:2.2vh;font-weight:bold;color:#6d5510;text-transform:uppercase;letter-spacing:.5px}
+.kajianJudul{font-size:3.4vh;font-weight:bold;line-height:1.2;margin:.4vh 0}
+.kajianMeta{font-size:2.5vh;line-height:1.35}
+.kajianDaftar{margin-top:1vh;border-top:2px solid rgba(20,20,20,.25);padding-top:.8vh;font-size:1.8vh;line-height:1.45;overflow:hidden;column-count:2;column-gap:1vw}
+.kajianDaftar b{color:#14201a}
 footer{height:8vh;background:rgba(255,255,255,.5);border-top:2px solid rgba(20,20,20,.35);overflow:hidden;display:flex;align-items:center;backdrop-filter:blur(8px)}
 .marquee{white-space:nowrap;font-size:3.6vh;color:#14201a;font-weight:bold;animation:jalan 30s linear infinite;padding-left:100%}
 @keyframes jalan{from{transform:translateX(0)}to{transform:translateX(-100%)}}
@@ -61,7 +66,8 @@ input,textarea{width:100%;font-size:2.6vh;padding:1vh;border-radius:8px;border:2
 <div><label>Nama masjid</label><input id="sNama">
 <label>Kota</label><input id="sKota">
 <label>Koreksi semua waktu (menit, +/−)</label><input id="sKoreksi" type="number"></div>
-<div><label>Jadwal kajian</label><textarea id="sKajian" rows="3"></textarea>
+<div><label>Mode jadwal kajian (1 otomatis dari poster, 0 teks manual)</label><input id="sKajianMode" type="number" min="0" max="1">
+<label>Teks kajian manual (dipakai bila mode 0)</label><textarea id="sKajian" rows="3"></textarea>
 <label>Pengumuman</label><textarea id="sPengumuman" rows="3"></textarea>
 <label>Tulisan berjalan</label><textarea id="sMarquee" rows="2"></textarea></div>
 </div>
@@ -113,16 +119,62 @@ out.maghrib=noon+hourAngle(0.833,jd);
 out.isya=noon+hourAngle(18,jd);
 for(var k in out) out[k]=fixHour(out[k]+TZ-LON/15);
 return out}
-if(typeof module!=="undefined"&&module.exports){module.exports={hitungJadwal:hitungJadwal}}
 
-var DEFAULT={nama:"Masjid Imam Syafi'i",kota:"Probolinggo",koreksi:0,
-kajian:"Jadwal kajian dapat diatur di Pengaturan.",
-pengumuman:"Pengumuman dapat diatur di Pengaturan.",
-marquee:"Selamat datang di Masjid Imam Syafi'i Probolinggo. Tulisan berjalan ini dapat diatur di Pengaturan.",
+var DEFAULT={nama:"Masjid Imam Syafi'i",kota:"Probolinggo",koreksi:0,dataVer:2,
+kajianMode:1,kajian:"",
+pengumuman:"Lokasi: Jl. Basuki Rahmat, Gang 1 (Depan Ps. Mangunharjo), Belakang Makam Putuk, Kota Probolinggo.\n\n\u201cBarangsiapa menempuh jalan untuk mencari ilmu, maka Allah akan mudahkan baginya jalan menuju surga.\u201d (HR. Muslim no. 2699)",
+marquee:"Salurkan infaq terbaik Anda melalui BSI 2277005522 a.n. Masjid Imam Syafi'i Probolinggo  •  Info lebih lanjut: 0813 3051 1002  •  Instagram/Facebook/YouTube: dkmmaisprob",
 iq:{subuh:15,dzuhur:10,ashar:10,maghrib:5,isya:10},bg:1,bgJeda:30};
-var cfg=DEFAULT;
+var cfg=JSON.parse(JSON.stringify(DEFAULT));
 try{var simpan=localStorage.getItem("jadwalShalatTV");
-if(simpan){cfg=JSON.parse(simpan);for(var k in DEFAULT)if(cfg[k]===undefined)cfg[k]=DEFAULT[k]}}catch(e){}
+if(simpan){cfg=JSON.parse(simpan);
+ // Migrasi isi bawaan lama (placeholder) ke isi poster; teks ubahan pengguna dipertahankan.
+ if(cfg.kajian==="Jadwal kajian dapat diatur di Pengaturan.")cfg.kajian="";
+ if(cfg.pengumuman==="Pengumuman dapat diatur di Pengaturan.")cfg.pengumuman=DEFAULT.pengumuman;
+ if(cfg.marquee==="Selamat datang di Masjid Imam Syafi'i Probolinggo. Tulisan berjalan ini dapat diatur di Pengaturan.")cfg.marquee=DEFAULT.marquee;
+ if(cfg.kajianMode===undefined)cfg.kajianMode=(cfg.kajian&&cfg.kajian.trim())?0:1;
+ for(var k in DEFAULT)if(cfg[k]===undefined)cfg[k]=DEFAULT[k];
+ cfg.dataVer=2}}catch(e){}
+
+// Jadwal kajian rutin DKM Masjid Imam Syafi'i Probolinggo (poster Mas, 1 Jan 2027).
+// hari: 0=Ahad .. 6=Sabtu; pekan: null=tiap pekan, atau daftar pekan dalam bulan.
+var KAJIAN=[
+{hari:0,pekan:null,label:"Ahad",waktu:"Ba'da Maghrib\u2013Selesai",judul:"Kajian Tahsin & Tahfidz",ustadz:"Ustadz Abu Ubaidillah hafidzahullah"},
+{hari:1,pekan:null,label:"Senin",waktu:"Ba'da Maghrib\u2013Selesai",judul:"Kajian Bahasa Arab",ustadz:"Ustadz Hafidz Al-Amin, S.H. hafidzahullah"},
+{hari:2,pekan:null,label:"Selasa",waktu:"Ba'da Maghrib\u2013Selesai",judul:"Kajian Kitab",ustadz:"Ustadz Abu Abdillah al-Madury, S.Pd. hafidzahullah"},
+{hari:3,pekan:[1],label:"Rabu Pekan 1",waktu:"Ba'da Maghrib\u2013Selesai",judul:"Kajian Tafsir Al-Qur'an",ustadz:"Ustadz Abu Ubaidillah hafidzahullah"},
+{hari:3,pekan:[3],label:"Rabu Pekan 3",waktu:"Ba'da Maghrib\u2013Selesai",judul:"Kajian Fiqh Muamalah",ustadz:"Ustadz Abu Ibrahim Muhammad Ali hafidzahullah"},
+{hari:4,pekan:null,label:"Kamis",waktu:"Ba'da Maghrib\u2013Selesai",judul:"Kajian Kitab",ustadz:"Ustadz Fauzi Iskandar, S.Pd.I. hafidzahullah"},
+{hari:6,pekan:[2],label:"Sabtu Pekan 2",waktu:"Ba'da Ashar & Ba'da Maghrib",judul:"Kajian Kitab",ustadz:"Ustadz Fachry Permana hafidzahullah"},
+{hari:6,pekan:[3,4],label:"Sabtu Pekan 3 & 4",waktu:"Ba'da Maghrib\u2013Selesai",judul:"Kajian Kitab",ustadz:"Ustadz Amirul Mukminin hafidzahullah"},
+{hari:0,pekan:[4],label:"Ahad Pekan 4",waktu:"Dhuha\u2013Selesai",judul:"Kajian Kitab",ustadz:"Ustadz Abu Ibrahim Muhammad Ali hafidzahullah"}];
+function pekanKe(tgl){return Math.ceil(tgl.getDate()/7)}
+function kajianPada(tgl){var pk=pekanKe(tgl);
+ return KAJIAN.filter(function(x){return x.hari===tgl.getDay()&&(!x.pekan||x.pekan.indexOf(pk)>=0)})
+  .sort(function(a,b){return (a.waktu.indexOf("Dhuha")===0?0:1)-(b.waktu.indexOf("Dhuha")===0?0:1)})}
+function kajianBerikutnya(dari){
+ for(var i=0;i<60;i++){var t=new Date(dari.getFullYear(),dari.getMonth(),dari.getDate()+i);
+  var items=kajianPada(t);
+  if(items.length)return{tanggal:t,items:items,hariIni:i===0}}
+ return null}
+function esc(x){return String(x).replace(/&/g,"&amp;").replace(/</g,"&lt;")}
+function renderKajian(now){
+ var el=document.getElementById("kajian");
+ if(!Number(cfg.kajianMode)&&cfg.kajian&&cfg.kajian.trim()){el.textContent=cfg.kajian;return}
+ var hasil=kajianBerikutnya(now);if(!hasil){el.textContent="";return}
+ var hari=["Ahad","Senin","Selasa","Rabu","Kamis","Jumat","Sabtu"];
+ var bulan=["Januari","Februari","Maret","April","Mei","Juni","Juli","Agustus","September","Oktober","November","Desember"];
+ var t=hasil.tanggal;
+ var label=hasil.hariIni?"Kajian Hari Ini":
+  "Kajian Berikutnya \u2014 "+hari[t.getDay()]+", "+t.getDate()+" "+bulan[t.getMonth()]+" "+t.getFullYear();
+ var html='<div class="kajianLabel">'+esc(label)+"</div>";
+ hasil.items.forEach(function(x){
+  html+='<div class="kajianJudul">'+esc(x.judul)+'</div><div class="kajianMeta">'+
+   esc(x.label)+" \u2022 "+esc(x.waktu)+"<br>"+esc(x.ustadz)+"</div>"});
+ html+='<div class="kajianDaftar"><b>Jadwal Rutin:</b><br>';
+ html+=KAJIAN.map(function(x){return esc(x.label)+" \u2022 "+esc(x.judul.replace("Kajian ",""))}).join("<br>");
+ html+="</div>";
+ if(el.innerHTML!==html)el.innerHTML=html}
 var NAMA=[["subuh","Subuh"],["syuruq","Syuruq"],["dzuhur","Dzuhur"],["ashar","Ashar"],["maghrib","Maghrib"],["isya","Isya"]];
 function fmt(jamDesimal){var m=Math.round(jamDesimal*60)%1440;if(m<0)m+=1440;
 var h=Math.floor(m/60),mm=m%60;return (h<10?"0":"")+h+":"+(mm<10?"0":"")+mm}
@@ -131,7 +183,7 @@ function render(){
 var now=new Date(), jd=hitungJadwal(now);
 document.getElementById("namaMasjid").textContent=cfg.nama;
 document.getElementById("kota").textContent=cfg.kota;
-document.getElementById("kajian").textContent=cfg.kajian;
+renderKajian(now);
 document.getElementById("pengumuman").textContent=cfg.pengumuman;
 var mq=document.getElementById("marquee");
 if(mq.textContent!==cfg.marquee)mq.textContent=cfg.marquee;
@@ -180,6 +232,7 @@ document.getElementById("btnSet").onclick=function(){
 document.getElementById("sNama").value=cfg.nama;
 document.getElementById("sKota").value=cfg.kota;
 document.getElementById("sKoreksi").value=cfg.koreksi;
+document.getElementById("sKajianMode").value=cfg.kajianMode;
 document.getElementById("sKajian").value=cfg.kajian;
 document.getElementById("sPengumuman").value=cfg.pengumuman;
 document.getElementById("sMarquee").value=cfg.marquee;
@@ -196,6 +249,7 @@ document.getElementById("btnSimpan").onclick=function(){
 cfg.nama=document.getElementById("sNama").value;
 cfg.kota=document.getElementById("sKota").value;
 cfg.koreksi=Number(document.getElementById("sKoreksi").value)||0;
+cfg.kajianMode=Number(document.getElementById("sKajianMode").value)?1:0;
 cfg.kajian=document.getElementById("sKajian").value;
 cfg.pengumuman=document.getElementById("sPengumuman").value;
 cfg.marquee=document.getElementById("sMarquee").value;
@@ -208,4 +262,5 @@ maghrib:Number(document.getElementById("iqMaghrib").value)||0,
 isya:Number(document.getElementById("iqIsya").value)||0};
 try{localStorage.setItem("jadwalShalatTV",JSON.stringify(cfg))}catch(e){}
 panel.style.display="none";render();mulaiBg()}}
+if(typeof module!=="undefined"&&module.exports){module.exports={hitungJadwal:hitungJadwal,KAJIAN:KAJIAN,pekanKe:pekanKe,kajianPada:kajianPada,kajianBerikutnya:kajianBerikutnya}}
 </script></body></html>
