@@ -15,6 +15,11 @@ main{display:grid;grid-template-columns:34% 36% 30%;gap:1.5vw;padding:2vh 3vw;he
 #tirai{position:fixed;inset:0;background:linear-gradient(180deg,rgba(255,255,255,.18),rgba(255,255,255,.05) 45%,rgba(255,255,255,.22));z-index:1}
 header,main,footer,#btnSet{position:relative;z-index:2}
 .panel{background:rgba(255,255,255,.52);border:2px solid rgba(20,20,20,.35);border-radius:18px;padding:2.2vh 1.6vw;backdrop-filter:blur(8px);box-shadow:0 8px 30px rgba(20,20,20,.18)}
+.panelJam{background:transparent;backdrop-filter:none;box-shadow:none}
+.panelJam .jam{text-shadow:0 2px 6px rgba(255,255,255,.95),0 0 22px rgba(255,255,255,.85),0 3px 14px rgba(0,0,0,.35)}
+.panelJam .berikut{font-weight:bold;color:#14201a;text-shadow:0 1px 5px rgba(255,255,255,.95),0 0 16px rgba(255,255,255,.85),0 2px 10px rgba(0,0,0,.3)}
+.panelJam .hitungan{text-shadow:0 2px 6px rgba(255,255,255,.95),0 0 20px rgba(255,255,255,.85),0 3px 12px rgba(0,0,0,.35)}
+.panelJam .iqamah{text-shadow:0 1px 5px rgba(255,255,255,.95),0 0 16px rgba(255,255,255,.85),0 2px 10px rgba(0,0,0,.3)}
 .jam{font-size:11vh;font-weight:bold;text-align:center;color:#101713;letter-spacing:2px;margin-top:2vh;text-shadow:0 2px 10px rgba(255,255,255,.9)}
 .berikut{text-align:center;font-size:3.4vh;margin-top:2vh;color:#2e3d35}
 .hitungan{text-align:center;font-size:6.5vh;font-weight:bold;color:#7a5c00;margin-top:1vh;text-shadow:0 1px 8px rgba(255,255,255,.9)}
@@ -51,7 +56,7 @@ input,textarea{width:100%;font-size:2.6vh;padding:1vh;border-radius:8px;border:2
 <div class="tanggal"><div id="tglMasehi"></div><div class="hijri" id="tglHijri"></div></div>
 </header>
 <main>
-<section class="panel"><div class="jam" id="jam">--:--:--</div>
+<section class="panel panelJam"><div class="jam" id="jam">--:--:--</div>
 <div class="berikut" id="berikut"></div><div class="hitungan" id="hitungan"></div>
 <div class="iqamah" id="iqamah"></div></section>
 <section class="panel"><h2>Jadwal Shalat Hari Ini</h2><div id="jadwal"></div></section>
