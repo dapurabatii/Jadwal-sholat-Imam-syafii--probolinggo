@@ -170,11 +170,11 @@ out.isya=noon+hourAngle(18,jd);
 for(var k in out) out[k]=fixHour(out[k]+TZ-LON/15);
 return out}
 
-var DEFAULT={nama:"Masjid Imam Syafi'i",kota:"Probolinggo",koreksi:0,dataVer:6,
+var DEFAULT={nama:"Masjid Imam Syafi'i",kota:"Probolinggo",koreksi:0,dataVer:7,
 kajianMode:1,kajian:"",
 pengumuman:"DONASI RAMADHAN 1448 H\nBisa berupa makanan dan minuman siap saji atau uang dengan minimal tertera. Terbuka menerima donasi berapapun.\nTakjil Rp200.000/orang \u2014 atau setara 25 kue & minuman manis \u2022 kode unik Rp.XXX.001\nIfthar Rp300.000/orang \u2014 atau setara 25 kotak makanan berat \u2022 kode unik Rp.XXX.002\nSahur Rp350.000/orang \u2014 atau setara 25 kotak makanan berat \u2022 kode unik Rp.XXX.003\n\u201cBarangsiapa yang memberi buka orang puasa, maka baginya pahala semisalnya tanpa mengurangi pahala orang yang berpuasa sedikitpun.\u201d (HR. Tirmizi 807, Ibnu Majah 1746)",
 marquee:"Rapatkan dan luruskan shaff  \u2022  Matikan atau senyapkan HP  \u2022  Jangan melangkah di depan orang yang sedang shalat  \u2022  Jaga kebersihan masjid  \u2022  Berdoa saat masuk dan keluar masjid  \u2022  Salurkan infaq terbaik Anda melalui BSI 2277005522 a.n. Masjid Imam Syafi'i Probolinggo  \u2022  Info: 0812 4963 001 / 0812 5212 4155  \u2022  IG/FB/YT: dkmmaisprob",
-iq:{subuh:15,dzuhur:10,ashar:10,maghrib:5,isya:10},bg:1,bgJeda:30};
+iq:{subuh:20,dzuhur:15,ashar:12,maghrib:8,isya:12},bg:1,bgJeda:30};
 function teksNorm(x){return String(x==null?"":x).toLowerCase()
  .replace(/[\u201c\u201d]/g,'"').replace(/\s+/g," ").trim()}
 function pengumumanBawaanLama(teks){
@@ -226,7 +226,12 @@ function migrasiCfg(masuk){
  var iq=(c.iq&&typeof c.iq==="object")?c.iq:{};
  out.iq={};for(var j in DEFAULT.iq){
   var v=Number(iq[j]);out.iq[j]=(iq[j]===undefined||iq[j]===null||isNaN(v))?DEFAULT.iq[j]:v}
- out.dataVer=6;
+ // Ketetapan jeda iqamah baru (1 Jan 2027): bawaan lama persis
+ // 15/10/10/5/10 diganti 20/15/12/8/12; ubahan sendiri dipertahankan.
+ if(!(Number(c.dataVer)>=7)&&out.iq.subuh===15&&out.iq.dzuhur===10&&
+  out.iq.ashar===10&&out.iq.maghrib===5&&out.iq.isya===10)
+  out.iq=JSON.parse(JSON.stringify(DEFAULT.iq));
+ out.dataVer=7;
  return out}
 var cfg=migrasiCfg(null);
 try{var simpan=localStorage.getItem("jadwalShalatTV");
