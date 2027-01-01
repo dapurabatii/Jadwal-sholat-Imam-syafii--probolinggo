@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Jadwal Shalat TV</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#0a2e22;color:#f5efe0;font-family:Arial,Helvetica,sans-serif;height:100vh;overflow:hidden}
+header{display:flex;justify-content:space-between;align-items:center;padding:2vh 3vw 1vh;border-bottom:3px solid #c9a227}
+h1{font-size:5.2vh;color:#e8c85a;letter-spacing:.5px}
+.kota{font-size:3vh;color:#cfe3d6}
+.tanggal{text-align:right;font-size:2.8vh;line-height:1.35}
+.hijri{color:#e8c85a}
+main{display:grid;grid-template-columns:34% 36% 30%;gap:1.5vw;padding:2vh 3vw;height:calc(100vh - 22vh)}
+.panel{background:rgba(255,255,255,.06);border:2px solid rgba(201,162,39,.45);border-radius:18px;padding:2.2vh 1.6vw}
+.jam{font-size:11vh;font-weight:bold;text-align:center;color:#fff;letter-spacing:2px;margin-top:2vh}
+.berikut{text-align:center;font-size:3.4vh;margin-top:2vh;color:#cfe3d6}
+.hitungan{text-align:center;font-size:6.5vh;font-weight:bold;color:#e8c85a;margin-top:1vh}
+.iqamah{text-align:center;font-size:4vh;color:#7ee2a8;font-weight:bold;margin-top:1.5vh;min-height:5vh}
+h2{font-size:3.2vh;color:#e8c85a;margin-bottom:1.6vh;text-align:center}
+.row{display:flex;justify-content:space-between;align-items:center;padding:1.15vh 1vw;border-radius:12px;font-size:3.9vh}
+.row .waktu{font-weight:bold}
+.row.aktif{background:#c9a227;color:#0a2e22}
+.info{font-size:2.9vh;line-height:1.5;white-space:pre-wrap}
+.info h2{text-align:left}
+.pengumuman{margin-top:2.5vh}
+footer{height:8vh;background:#06231a;border-top:3px solid #c9a227;overflow:hidden;display:flex;align-items:center}
+.marquee{white-space:nowrap;font-size:3.6vh;color:#f5efe0;animation:jalan 30s linear infinite;padding-left:100%}
+@keyframes jalan{from{transform:translateX(0)}to{transform:translateX(-100%)}}
+button{background:#c9a227;color:#0a2e22;border:0;border-radius:10px;font-size:2.4vh;font-weight:bold;padding:1vh 1.4vw;cursor:pointer}
+button:focus,input:focus,textarea:focus{outline:4px solid #fff;outline-offset:2px}
+#btnSet{position:absolute;right:1vw;bottom:9vh;opacity:.85}
+#pengaturan{display:none;position:absolute;inset:0;background:#0a2e22;z-index:10;padding:3vh 4vw;overflow-y:auto}
+#pengaturan h2{text-align:left;font-size:4vh}
+label{display:block;font-size:2.4vh;margin:1.6vh 0 .5vh;color:#cfe3d6}
+input,textarea{width:100%;font-size:2.6vh;padding:1vh;border-radius:8px;border:2px solid #c9a227;background:#fff;color:#111}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:0 3vw}
+.num{display:grid;grid-template-columns:repeat(5,1fr);gap:1vw}
+.tombol{margin-top:3vh;display:flex;gap:1vw}
+</style></head><body>
+<header>
+<div><h1 id="namaMasjid">Masjid Imam Syafi'i</h1><div class="kota" id="kota">Probolinggo</div></div>
+<div class="tanggal"><div id="tglMasehi"></div><div class="hijri" id="tglHijri"></div></div>
+</header>
+<main>
+<section class="panel"><div class="jam" id="jam">--:--:--</div>
+<div class="berikut" id="berikut"></div><div class="hitungan" id="hitungan"></div>
+<div class="iqamah" id="iqamah"></div></section>
+<section class="panel"><h2>Jadwal Shalat Hari Ini</h2><div id="jadwal"></div></section>
+<section class="panel info"><h2>Jadwal Kajian</h2><div id="kajian"></div>
+<div class="pengumuman"><h2>Pengumuman</h2><div id="pengumuman"></div></div></section>
+</main>
+<button id="btnSet">⚙ Pengaturan</button>
+<footer><div class="marquee" id="marquee"></div></footer>
+
+<div id="pengaturan"><h2>Pengaturan</h2>
+<div class="grid">
+<div><label>Nama masjid</label><input id="sNama">
+<label>Kota</label><input id="sKota">
+<label>Koreksi semua waktu (menit, +/−)</label><input id="sKoreksi" type="number"></div>
+<div><label>Jadwal kajian</label><textarea id="sKajian" rows="3"></textarea>
+<label>Pengumuman</label><textarea id="sPengumuman" rows="3"></textarea>
+<label>Tulisan berjalan</label><textarea id="sMarquee" rows="2"></textarea></div>
+</div>
+<label>Jeda iqamah (menit): Subuh, Dzuhur, Ashar, Maghrib, Isya</label>
+<div class="num">
+<input id="iqSubuh" type="number"><input id="iqDzuhur" type="number"><input id="iqAshar" type="number">
+<input id="iqMaghrib" type="number"><input id="iqIsya" type="number"></div>
+<div class="tombol"><button id="btnSimpan">Simpan</button><button id="btnTutup">Tutup</button></div>
+</div>
+
+<script>
+"use strict";
+// Perhitungan jadwal shalat astronomis lokal, metode Kemenag RI:
+// Fajr 20 derajat, Isha 18 derajat, Ashar Syafi'i (faktor bayangan 1).
+var LAT=-7.7543, LON=113.2159, TZ=7;
+var D=Math.PI/180;
+function sinD(x){return Math.sin(x*D)} function cosD(x){return Math.cos(x*D)}
+function tanD(x){return Math.tan(x*D)} function asinD(x){return Math.asin(x)/D}
+function acosD(x){return Math.acos(x)/D} function atanD(x){return Math.atan(x)/D}
+function atan2D(y,x){return Math.atan2(y,x)/D}
+function fixAngle(a){a%=360;return a<0?a+360:a}
+function fixHour(a){a%=24;return a<0?a+24:a}
+function julian(y,m,d){if(m<=2){y--;m+=12}var A=Math.floor(y/100),B=2-A+Math.floor(A/4);
+return Math.floor(365.25*(y+4716))+Math.floor(30.6001*(m+1))+d+B-1524.5}
+function sunPos(jd){var d=jd-2451545.0;
+var g=fixAngle(357.529+0.98560028*d), q=fixAngle(280.459+0.98564736*d);
+var L=fixAngle(q+1.915*sinD(g)+0.020*sinD(2*g));
+var e=23.439-0.00000036*d;
+var RA=fixHour(atan2D(cosD(e)*sinD(L),cosD(L))/15);
+var decl=asinD(sinD(e)*sinD(L));
+var eqt=q/15-RA; if(eqt>12)eqt-=24; if(eqt<-12)eqt+=24;
+return{decl:decl,eqt:eqt}}
+function hourAngle(angle,jd){var s=sunPos(jd);
+var cosH=(-sinD(angle)-sinD(s.decl)*sinD(LAT))/(cosD(s.decl)*cosD(LAT));
+return acosD(Math.max(-1,Math.min(1,cosH)))/15}
+function asrAngle(factor,jd){var s=sunPos(jd);
+return -atanD(1/(factor+tanD(Math.abs(LAT-s.decl))))}
+function hitungJadwal(tgl){
+var jd=julian(tgl.getFullYear(),tgl.getMonth()+1,tgl.getDate())-LON/(15*24);
+var s=sunPos(jd), noon=fixHour(12-s.eqt);
+var out={};
+out.subuh=noon-hourAngle(20,jd);
+out.syuruq=noon-hourAngle(0.833,jd);
+out.dzuhur=noon;
+out.ashar=noon+hourAngle(asrAngle(1,jd),jd);
+out.maghrib=noon+hourAngle(0.833,jd);
+out.isya=noon+hourAngle(18,jd);
+for(var k in out) out[k]=fixHour(out[k]+TZ-LON/15);
+return out}
+if(typeof module!=="undefined"&&module.exports){module.exports={hitungJadwal:hitungJadwal}}
+
+var DEFAULT={nama:"Masjid Imam Syafi'i",kota:"Probolinggo",koreksi:0,
+kajian:"Jadwal kajian dapat diatur di Pengaturan.",
+pengumuman:"Pengumuman dapat diatur di Pengaturan.",
+marquee:"Selamat datang di Masjid Imam Syafi'i Probolinggo. Tulisan berjalan ini dapat diatur di Pengaturan.",
+iq:{subuh:15,dzuhur:10,ashar:10,maghrib:5,isya:10}};
+var cfg=DEFAULT;
+try{var simpan=localStorage.getItem("jadwalShalatTV");
+if(simpan){cfg=JSON.parse(simpan);for(var k in DEFAULT)if(cfg[k]===undefined)cfg[k]=DEFAULT[k]}}catch(e){}
+var NAMA=[["subuh","Subuh"],["syuruq","Syuruq"],["dzuhur","Dzuhur"],["ashar","Ashar"],["maghrib","Maghrib"],["isya","Isya"]];
+function fmt(jamDesimal){var m=Math.round(jamDesimal*60)%1440;if(m<0)m+=1440;
+var h=Math.floor(m/60),mm=m%60;return (h<10?"0":"")+h+":"+(mm<10?"0":"")+mm}
+function keMenit(j){return Math.round(j*60)+Number(cfg.koreksi||0)}
+function render(){
+var now=new Date(), jd=hitungJadwal(now);
+document.getElementById("namaMasjid").textContent=cfg.nama;
+document.getElementById("kota").textContent=cfg.kota;
+document.getElementById("kajian").textContent=cfg.kajian;
+document.getElementById("pengumuman").textContent=cfg.pengumuman;
+var mq=document.getElementById("marquee");
+if(mq.textContent!==cfg.marquee)mq.textContent=cfg.marquee;
+var hari=["Ahad","Senin","Selasa","Rabu","Kamis","Jumat","Sabtu"];
+var bulan=["Januari","Februari","Maret","April","Mei","Juni","Juli","Agustus","September","Oktober","November","Desember"];
+document.getElementById("tglMasehi").textContent=hari[now.getDay()]+", "+now.getDate()+" "+bulan[now.getMonth()]+" "+now.getFullYear();
+try{document.getElementById("tglHijri").textContent=
+new Intl.DateTimeFormat("id-ID-u-ca-islamic",{day:"numeric",month:"long",year:"numeric"}).format(now)}
+catch(e){document.getElementById("tglHijri").textContent=""}
+var p=function(n){return (n<10?"0":"")+n};
+document.getElementById("jam").textContent=p(now.getHours())+":"+p(now.getMinutes())+":"+p(now.getSeconds());
+var nowMin=now.getHours()*60+now.getMinutes()+now.getSeconds()/60;
+var berikut=null, iqamahTxt="";
+for(var i=0;i<NAMA.length;i++){var key=NAMA[i][0], menit=keMenit(jd[key]);
+if(cfg.iq[key]!==undefined&&nowMin>=menit&&nowMin<menit+Number(cfg.iq[key])){
+var sisaIq=Math.ceil((menit+Number(cfg.iq[key])-nowMin)*60);
+iqamahTxt="Iqamah "+NAMA[i][1]+" dalam "+p(Math.floor(sisaIq/60))+":"+p(sisaIq%60)}
+if(menit>nowMin&&!berikut)berikut={key:key,nama:NAMA[i][1],menit:menit}}
+if(!berikut){var besok=new Date(now.getTime()+864e5), jb=hitungJadwal(besok);
+berikut={key:"subuh",nama:"Subuh",menit:keMenit(jb.subuh)+1440}}
+var sisa=Math.max(0,Math.floor((berikut.menit-nowMin)*60));
+document.getElementById("berikut").textContent="Menuju "+berikut.nama;
+document.getElementById("hitungan").textContent=
+p(Math.floor(sisa/3600))+":"+p(Math.floor(sisa%3600/60))+":"+p(sisa%60);
+document.getElementById("iqamah").textContent=iqamahTxt;
+var html="";
+for(var j=0;j<NAMA.length;j++){var kk=NAMA[j][0];
+html+='<div class="row'+(kk===berikut.key?" aktif":"")+'"><span>'+NAMA[j][1]+
+'</span><span class="waktu">'+fmt(keMenit(jd[kk])/60)+"</span></div>"}
+document.getElementById("jadwal").innerHTML=html}
+if(typeof document!=="undefined"&&document.getElementById("jam")){
+render();setInterval(render,1000);
+var panel=document.getElementById("pengaturan");
+document.getElementById("btnSet").onclick=function(){
+document.getElementById("sNama").value=cfg.nama;
+document.getElementById("sKota").value=cfg.kota;
+document.getElementById("sKoreksi").value=cfg.koreksi;
+document.getElementById("sKajian").value=cfg.kajian;
+document.getElementById("sPengumuman").value=cfg.pengumuman;
+document.getElementById("sMarquee").value=cfg.marquee;
+document.getElementById("iqSubuh").value=cfg.iq.subuh;
+document.getElementById("iqDzuhur").value=cfg.iq.dzuhur;
+document.getElementById("iqAshar").value=cfg.iq.ashar;
+document.getElementById("iqMaghrib").value=cfg.iq.maghrib;
+document.getElementById("iqIsya").value=cfg.iq.isya;
+panel.style.display="block";document.getElementById("sNama").focus()};
+document.getElementById("btnTutup").onclick=function(){panel.style.display="none"};
+document.getElementById("btnSimpan").onclick=function(){
+cfg.nama=document.getElementById("sNama").value;
+cfg.kota=document.getElementById("sKota").value;
+cfg.koreksi=Number(document.getElementById("sKoreksi").value)||0;
+cfg.kajian=document.getElementById("sKajian").value;
+cfg.pengumuman=document.getElementById("sPengumuman").value;
+cfg.marquee=document.getElementById("sMarquee").value;
+cfg.iq={subuh:Number(document.getElementById("iqSubuh").value)||0,
+dzuhur:Number(document.getElementById("iqDzuhur").value)||0,
+ashar:Number(document.getElementById("iqAshar").value)||0,
+maghrib:Number(document.getElementById("iqMaghrib").value)||0,
+isya:Number(document.getElementById("iqIsya").value)||0};
+try{localStorage.setItem("jadwalShalatTV",JSON.stringify(cfg))}catch(e){}
+panel.style.display="none";render()}}
+</script></body></html>
