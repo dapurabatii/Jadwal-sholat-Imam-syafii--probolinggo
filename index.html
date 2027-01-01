@@ -4,11 +4,13 @@
 <title>Jadwal Shalat TV</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:#eef2ee;position:relative;color:#17211b;font-family:Arial,Helvetica,sans-serif;height:100vh;overflow:hidden}
+body{background:#20344d;position:relative;color:#17211b;font-family:Arial,Helvetica,sans-serif;height:100vh;overflow:hidden}
 #bg1,#bg2{position:fixed;inset:0;background-size:cover;background-position:center;opacity:0;transition:opacity 2.5s ease;z-index:0}
-#tirai{position:fixed;inset:0;background:linear-gradient(180deg,rgba(255,255,255,.18),rgba(255,255,255,.05) 45%,rgba(255,255,255,.22));z-index:1}
+#bg1{background-image:url(bg1.jpg);opacity:1}
+#tirai{position:fixed;inset:0;background:linear-gradient(180deg,rgba(255,255,255,.10),rgba(255,255,255,0) 45%,rgba(255,255,255,.12));z-index:1}
 main,footer,#btnSet{position:relative;z-index:2}
-main{display:grid;grid-template-columns:19fr 37fr 44fr;gap:1.2vw;padding:0 2vw 0 0;height:calc(100vh - 8vh)}
+main{display:grid;grid-template-columns:minmax(0,19fr) minmax(0,37fr) minmax(0,44fr);gap:1.2vw;padding:0 2vw 0 0;height:calc(100vh - 8vh);width:100vw;overflow:hidden}
+main>*{min-width:0;min-height:0}
 .panel{background:rgba(255,252,245,.93);border:1px solid rgba(18,38,80,.4);border-radius:18px;padding:0 1.2vw 2vh;overflow:hidden;box-shadow:0 8px 30px rgba(20,20,20,.22)}
 /* Ornamen Islamik emas: bintang delapan (khatam) girih, pola SVG inline */
 h2{font-size:3vh;color:#fff;background-color:#122650;background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%2756%27%20height%3D%2756%27%20viewBox%3D%270%200%2056%2056%27%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%23d9b45b%27%20stroke-opacity%3D%270.30%27%20stroke-width%3D%271.3%27%3E%3Crect%20x%3D%2715%27%20y%3D%2715%27%20width%3D%2726%27%20height%3D%2726%27%2F%3E%3Crect%20x%3D%2715%27%20y%3D%2715%27%20width%3D%2726%27%20height%3D%2726%27%20transform%3D%27rotate%2845%2028%2028%29%27%2F%3E%3Ccircle%20cx%3D%2728%27%20cy%3D%2728%27%20r%3D%274.5%27%2F%3E%3C%2Fg%3E%3Cg%20fill%3D%27%23d9b45b%27%20fill-opacity%3D%270.35%27%3E%3Cpath%20d%3D%27M28%2024.5%20L31.5%2028%20L28%2031.5%20L24.5%2028%20Z%27%2F%3E%3Ccircle%20cx%3D%270%27%20cy%3D%270%27%20r%3D%272.2%27%2F%3E%3Ccircle%20cx%3D%2756%27%20cy%3D%270%27%20r%3D%272.2%27%2F%3E%3Ccircle%20cx%3D%270%27%20cy%3D%2756%27%20r%3D%272.2%27%2F%3E%3Ccircle%20cx%3D%2756%27%20cy%3D%2756%27%20r%3D%272.2%27%2F%3E%3Cpath%20d%3D%27M28%200%20L31%203%20L28%206%20L25%203%20Z%27%2F%3E%3Cpath%20d%3D%27M28%2050%20L31%2053%20L28%2056%20L25%2053%20Z%27%2F%3E%3Cpath%20d%3D%27M0%2028%20L3%2025%20L6%2028%20L3%2031%20Z%27%2F%3E%3Cpath%20d%3D%27M50%2028%20L53%2025%20L56%2028%20L53%2031%20Z%27%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");background-size:56px 56px;border-bottom:3px solid #c9a227;box-shadow:inset 0 -6px 0 -3px rgba(242,201,76,.55);text-shadow:0 1px 3px rgba(0,0,0,.55);margin:0 -1.2vw 1.4vh;padding:1.3vh 1.2vw;text-align:center;letter-spacing:.5px}
@@ -40,35 +42,36 @@ h2{font-size:3vh;color:#fff;background-color:#122650;background-image:url("data:
 .hitungan{font-size:4.2vh;font-weight:bold;color:#7a5c00}
 .iqamah{text-align:center;font-size:3.6vh;color:#0b6b3a;font-weight:bold;min-height:4.4vh;text-shadow:0 1px 5px rgba(255,255,255,.95),0 0 16px rgba(255,255,255,.85)}
 /* Kanan: header + panel info */
-.kanan{display:flex;flex-direction:column;gap:1.5vh;min-height:0}
-header{display:flex;justify-content:flex-end;align-items:center;gap:1.2vw;padding:1.6vh 1.6vw;background:rgba(255,255,255,.45);border:2px solid rgba(20,20,20,.35);border-radius:18px;backdrop-filter:blur(6px);box-shadow:0 8px 30px rgba(20,20,20,.18)}
-.brand{display:flex;align-items:center;gap:1.2vw;text-align:right}
-.logo{height:10vh;width:10vh;border-radius:50%;object-fit:cover;border:2px solid rgba(20,20,20,.35)}
-h1{font-size:4.8vh;color:#14201a;letter-spacing:.5px;line-height:1.1;text-shadow:0 1px 6px rgba(255,255,255,.8)}
+.kanan{display:flex;flex-direction:column;gap:1.5vh;min-height:0;min-width:0;overflow:hidden}
+header{display:flex;justify-content:flex-end;align-items:center;gap:1.2vw;padding:1.4vh 1.6vw;flex:0 0 auto;min-width:0;overflow:hidden;background:rgba(255,255,255,.45);border:2px solid rgba(20,20,20,.35);border-radius:18px;backdrop-filter:blur(6px);box-shadow:0 8px 30px rgba(20,20,20,.18)}
+.brand{display:flex;align-items:center;gap:1.2vw;text-align:right;max-width:100%;min-width:0}
+.brand>div{min-width:0}
+.logo{height:9.5vh;width:9.5vh;flex:0 0 auto;border-radius:50%;object-fit:cover;border:2px solid rgba(20,20,20,.35)}
+h1{font-size:4.3vh;overflow-wrap:break-word;color:#14201a;letter-spacing:.5px;line-height:1.1;text-shadow:0 1px 6px rgba(255,255,255,.8)}
 .kota{font-size:2.7vh;color:#33413a}
 .tanggal{text-align:right;font-size:2.5vh;line-height:1.35;color:#17211b;text-shadow:0 1px 6px rgba(255,255,255,.85)}
 .hijri{color:#6d5510;font-weight:bold;font-size:3vh}
 .info{font-size:2.7vh;line-height:1.45;white-space:pre-wrap;color:#17211b}
-.infoWrap{display:flex;flex-direction:column;gap:1.5vh;flex:1;min-height:0}
-.infoWrap .info{flex:1;overflow:hidden}
+.infoWrap{display:flex;flex-direction:column;gap:1.5vh;flex:1;min-height:0;min-width:0}
+.infoWrap .info{flex:1;overflow:hidden;min-height:0;min-width:0}
 .kajianPanel{display:flex;flex-direction:column;padding-bottom:0}
-.kajianPanel #kajian{flex:1;min-height:0}
-.infoWrap .kajianPanel{flex:.95}
-.infoWrap .pengumumanPanel{flex:1.25}
+.kajianPanel #kajian{flex:0 1 auto;min-height:0;overflow:hidden}
+.infoWrap .kajianPanel{flex:1.08}
+.infoWrap .pengumumanPanel{flex:1.12}
 .info h2{text-align:left}
-#pengumuman{font-size:2vh;line-height:1.3}
+#pengumuman{font-size:1.9vh;line-height:1.28;overflow:hidden}
 .donasiJudul{font-size:2.9vh;font-weight:bold;color:#122650;line-height:1.15}
 .donasiSub{font-size:1.8vh;margin:.3vh 0 .7vh}
 .donasiBaris{margin:.4vh 0}.donasiBaris b{color:#6d5510}
 .donasiHadits{margin-top:.6vh;font-size:1.7vh;font-style:italic;line-height:1.35;color:#33413a}
-.kajianLabel{font-size:2.4vh;font-weight:bold;color:#122650;text-transform:uppercase;letter-spacing:.5px}
-.kajianJudul{font-size:3.9vh;font-weight:bold;line-height:1.2;margin:.4vh 0}
-.kajianMeta{font-size:2.75vh;line-height:1.35}
+.kajianLabel{font-size:2.1vh;font-weight:bold;color:#122650;text-transform:uppercase;letter-spacing:.5px}
+.kajianJudul{font-size:3.4vh;font-weight:bold;line-height:1.15;margin:.3vh 0}
+.kajianMeta{font-size:2.4vh;line-height:1.3}
 /* Tulisan berjalan kajian mendatang: di dalam panel Jadwal Kajian, di bawah kajian berlangsung */
-.ticker{display:flex;align-items:center;gap:0;margin:auto 0 1.4vh;background:transparent;border:1.5px solid #222;border-radius:10px;overflow:hidden;min-height:6.6vh}
+.ticker{display:flex;align-items:center;gap:0;margin:auto 0 1.2vh;flex:0 0 auto;min-width:0;background:transparent;border:1.5px solid #222;border-radius:10px;overflow:hidden;min-height:5.8vh}
 .tickerLabel{flex:0 0 auto;align-self:stretch;display:flex;align-items:center;color:#6d5510;font-size:2vh;font-weight:bold;letter-spacing:.5px;text-transform:uppercase;padding:0 .9vw;border-right:1.5px solid #222;white-space:nowrap}
-.tickerView{flex:1;overflow:hidden;display:flex;align-items:center}
-.tickerText{white-space:nowrap;font-size:2.8vh;font-weight:bold;color:#17211b;padding-left:100%;animation:jalan 45s linear infinite}
+.tickerView{flex:1;min-width:0;overflow:hidden;display:flex;align-items:center}
+.tickerText{white-space:nowrap;font-size:2.4vh;font-weight:bold;color:#17211b;padding-left:100%;animation:jalan 45s linear infinite}
 footer{height:8vh;background:rgba(255,255,255,.5);border-top:2px solid rgba(20,20,20,.35);overflow:hidden;display:flex;align-items:center;backdrop-filter:blur(8px)}
 .marquee{white-space:nowrap;font-size:3.6vh;color:#14201a;font-weight:bold;animation:jalan 55s linear infinite;padding-left:100%}
 @keyframes jalan{from{transform:translateX(0)}to{transform:translateX(-100%)}}
@@ -167,7 +170,7 @@ out.isya=noon+hourAngle(18,jd);
 for(var k in out) out[k]=fixHour(out[k]+TZ-LON/15);
 return out}
 
-var DEFAULT={nama:"Masjid Imam Syafi'i",kota:"Probolinggo",koreksi:0,dataVer:5,
+var DEFAULT={nama:"Masjid Imam Syafi'i",kota:"Probolinggo",koreksi:0,dataVer:6,
 kajianMode:1,kajian:"",
 pengumuman:"DONASI RAMADHAN 1448 H\nBisa berupa makanan dan minuman siap saji atau uang dengan minimal tertera. Terbuka menerima donasi berapapun.\nTakjil Rp200.000/orang \u2014 atau setara 25 kue & minuman manis \u2022 kode unik Rp.XXX.001\nIfthar Rp300.000/orang \u2014 atau setara 25 kotak makanan berat \u2022 kode unik Rp.XXX.002\nSahur Rp350.000/orang \u2014 atau setara 25 kotak makanan berat \u2022 kode unik Rp.XXX.003\n\u201cBarangsiapa yang memberi buka orang puasa, maka baginya pahala semisalnya tanpa mengurangi pahala orang yang berpuasa sedikitpun.\u201d (HR. Tirmizi 807, Ibnu Majah 1746)",
 marquee:"Rapatkan dan luruskan shaff  \u2022  Matikan atau senyapkan HP  \u2022  Jangan melangkah di depan orang yang sedang shalat  \u2022  Jaga kebersihan masjid  \u2022  Berdoa saat masuk dan keluar masjid  \u2022  Salurkan infaq terbaik Anda melalui BSI 2277005522 a.n. Masjid Imam Syafi'i Probolinggo  \u2022  Info: 0812 4963 001 / 0812 5212 4155  \u2022  IG/FB/YT: dkmmaisprob",
@@ -208,6 +211,7 @@ function migrasiCfg(masuk){
  if(typeof out.kota!=="string"||!out.kota.trim())out.kota=DEFAULT.kota;
  out.koreksi=Number(out.koreksi)||0;
  out.bg=Number(out.bg)?1:0;
+ if(!(Number(c.dataVer)>=6))out.bg=1;
  out.bgJeda=Math.max(5,Number(out.bgJeda)||30);
  if(typeof out.kajian!=="string")out.kajian="";
  if(out.kajian.trim()==="Jadwal kajian dapat diatur di Pengaturan.")out.kajian="";
@@ -222,7 +226,7 @@ function migrasiCfg(masuk){
  var iq=(c.iq&&typeof c.iq==="object")?c.iq:{};
  out.iq={};for(var j in DEFAULT.iq){
   var v=Number(iq[j]);out.iq[j]=(iq[j]===undefined||iq[j]===null||isNaN(v))?DEFAULT.iq[j]:v}
- out.dataVer=5;
+ out.dataVer=6;
  return out}
 var cfg=migrasiCfg(null);
 try{var simpan=localStorage.getItem("jadwalShalatTV");
@@ -369,13 +373,22 @@ set("jarumDetik",dtk*6);set("jarumMenit",mnt*6);set("jarumJam",jm*30)}
 if(typeof document!=="undefined"&&document.getElementById("jam")){
 render();setInterval(render,1000);putarJarum();setInterval(putarJarum,50);
 var BG=["bg1.jpg","bg2.jpg","bg3.jpg","bg4.jpg"],bgIdx=0,bgDepan=1,bgTimer=null;
-BG.forEach(function(u){var im=new Image();im.src=u});
+function muatBg(nama,cb){
+ var im=new Image();
+ im.onload=function(){cb(nama)};
+ im.onerror=function(){var alt="file:///android_asset/"+nama;
+  var im2=new Image();im2.onload=function(){cb(alt)};
+  im2.onerror=function(){cb(null)};im2.src=alt};
+ im.src=nama}
 function tampilBg(){
  var a=document.getElementById("bg1"),b=document.getElementById("bg2");
  if(!Number(cfg.bg)){a.style.opacity=0;b.style.opacity=0;return}
- var masuk=bgDepan===1?a:b, keluar=bgDepan===1?b:a;
- masuk.style.backgroundImage="url("+BG[bgIdx]+")";masuk.style.opacity=1;keluar.style.opacity=0;
- bgDepan=bgDepan===1?2:1;bgIdx=(bgIdx+1)%BG.length}
+ var nama=BG[bgIdx];bgIdx=(bgIdx+1)%BG.length;
+ muatBg(nama,function(url){
+  if(!url||!Number(cfg.bg))return;
+  var masuk=bgDepan===1?a:b, keluar=bgDepan===1?b:a;
+  masuk.style.backgroundImage="url("+url+")";masuk.style.opacity=1;keluar.style.opacity=0;
+  bgDepan=bgDepan===1?2:1})}
 function mulaiBg(){if(bgTimer)clearInterval(bgTimer);tampilBg();
  bgTimer=setInterval(tampilBg,Math.max(5,Number(cfg.bgJeda)||30)*1000)}
 mulaiBg();
