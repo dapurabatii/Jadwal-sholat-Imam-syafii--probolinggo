@@ -8,20 +8,30 @@ body{background:#eef2ee;position:relative;color:#17211b;font-family:Arial,Helvet
 #bg1,#bg2{position:fixed;inset:0;background-size:cover;background-position:center;opacity:0;transition:opacity 2.5s ease;z-index:0}
 #tirai{position:fixed;inset:0;background:linear-gradient(180deg,rgba(255,255,255,.18),rgba(255,255,255,.05) 45%,rgba(255,255,255,.22));z-index:1}
 main,footer,#btnSet{position:relative;z-index:2}
-main{display:grid;grid-template-columns:19% 37% 44%;gap:1.2vw;padding:2vh 2vw 1.5vh;height:calc(100vh - 8vh)}
+main{display:grid;grid-template-columns:19fr 37fr 44fr;gap:1.2vw;padding:0 2vw 0 0;height:calc(100vh - 8vh)}
 .panel{background:rgba(255,252,245,.93);border:1px solid rgba(18,38,80,.4);border-radius:18px;padding:0 1.2vw 2vh;overflow:hidden;box-shadow:0 8px 30px rgba(20,20,20,.22)}
 /* Ornamen Islamik emas: bintang delapan (khatam) girih, pola SVG inline */
 h2{font-size:3vh;color:#fff;background-color:#122650;background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%2756%27%20height%3D%2756%27%20viewBox%3D%270%200%2056%2056%27%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%23d9b45b%27%20stroke-opacity%3D%270.30%27%20stroke-width%3D%271.3%27%3E%3Crect%20x%3D%2715%27%20y%3D%2715%27%20width%3D%2726%27%20height%3D%2726%27%2F%3E%3Crect%20x%3D%2715%27%20y%3D%2715%27%20width%3D%2726%27%20height%3D%2726%27%20transform%3D%27rotate%2845%2028%2028%29%27%2F%3E%3Ccircle%20cx%3D%2728%27%20cy%3D%2728%27%20r%3D%274.5%27%2F%3E%3C%2Fg%3E%3Cg%20fill%3D%27%23d9b45b%27%20fill-opacity%3D%270.35%27%3E%3Cpath%20d%3D%27M28%2024.5%20L31.5%2028%20L28%2031.5%20L24.5%2028%20Z%27%2F%3E%3Ccircle%20cx%3D%270%27%20cy%3D%270%27%20r%3D%272.2%27%2F%3E%3Ccircle%20cx%3D%2756%27%20cy%3D%270%27%20r%3D%272.2%27%2F%3E%3Ccircle%20cx%3D%270%27%20cy%3D%2756%27%20r%3D%272.2%27%2F%3E%3Ccircle%20cx%3D%2756%27%20cy%3D%2756%27%20r%3D%272.2%27%2F%3E%3Cpath%20d%3D%27M28%200%20L31%203%20L28%206%20L25%203%20Z%27%2F%3E%3Cpath%20d%3D%27M28%2050%20L31%2053%20L28%2056%20L25%2053%20Z%27%2F%3E%3Cpath%20d%3D%27M0%2028%20L3%2025%20L6%2028%20L3%2031%20Z%27%2F%3E%3Cpath%20d%3D%27M50%2028%20L53%2025%20L56%2028%20L53%2031%20Z%27%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");background-size:56px 56px;border-bottom:3px solid #c9a227;box-shadow:inset 0 -6px 0 -3px rgba(242,201,76,.55);text-shadow:0 1px 3px rgba(0,0,0,.55);margin:0 -1.2vw 1.4vh;padding:1.3vh 1.2vw;text-align:center;letter-spacing:.5px}
-/* Kolom jadwal tegak kiri */
-.jadwalCol{display:flex;flex-direction:column}
+/* Kolom jadwal tegak kiri: full-height, menyatu dengan tepi layar */
+.jadwalCol{display:flex;flex-direction:column;height:100%;border-left:none;border-top:none;border-bottom:none;border-radius:0 18px 18px 0;padding:0 1.5vw 2.5vh;box-shadow:10px 0 30px rgba(20,20,20,.20)}
+.jadwalCol h2{margin:0 -1.5vw 1.4vh;padding:2.4vh 1.5vw 1.3vh}
+.tengah,.kanan{padding:2vh 0 1.5vh}
 #jadwal{flex:1;display:flex;flex-direction:column;justify-content:space-evenly}
-.row{display:flex;align-items:center;gap:.7vw;padding:1.2vh .7vw;border-radius:14px;color:#17211b;border:2px solid transparent}
+.row{position:relative;display:flex;align-items:center;gap:.7vw;padding:1.2vh .7vw;border-radius:14px;color:#17211b;border:2px solid transparent;transition:padding .6s ease,background-color .6s ease,border-color .6s ease}
+.row .nama,.row .waktu,.row .ikon{transition:font-size .6s ease}
 .row .ikon{font-size:3.4vh;width:3.6vw;text-align:center;color:#6d5510}
 .row .namaWaktu{display:flex;flex-direction:column;line-height:1.15}
 .row .nama{font-size:2.7vh}
 .row .waktu{font-size:4.2vh;font-weight:bold}
 .row.aktif{background-color:#122650;background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%2756%27%20height%3D%2756%27%20viewBox%3D%270%200%2056%2056%27%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%23d9b45b%27%20stroke-opacity%3D%270.30%27%20stroke-width%3D%271.3%27%3E%3Crect%20x%3D%2715%27%20y%3D%2715%27%20width%3D%2726%27%20height%3D%2726%27%2F%3E%3Crect%20x%3D%2715%27%20y%3D%2715%27%20width%3D%2726%27%20height%3D%2726%27%20transform%3D%27rotate%2845%2028%2028%29%27%2F%3E%3Ccircle%20cx%3D%2728%27%20cy%3D%2728%27%20r%3D%274.5%27%2F%3E%3C%2Fg%3E%3Cg%20fill%3D%27%23d9b45b%27%20fill-opacity%3D%270.35%27%3E%3Cpath%20d%3D%27M28%2024.5%20L31.5%2028%20L28%2031.5%20L24.5%2028%20Z%27%2F%3E%3Ccircle%20cx%3D%270%27%20cy%3D%270%27%20r%3D%272.2%27%2F%3E%3Ccircle%20cx%3D%2756%27%20cy%3D%270%27%20r%3D%272.2%27%2F%3E%3Ccircle%20cx%3D%270%27%20cy%3D%2756%27%20r%3D%272.2%27%2F%3E%3Ccircle%20cx%3D%2756%27%20cy%3D%2756%27%20r%3D%272.2%27%2F%3E%3Cpath%20d%3D%27M28%200%20L31%203%20L28%206%20L25%203%20Z%27%2F%3E%3Cpath%20d%3D%27M28%2050%20L31%2053%20L28%2056%20L25%2053%20Z%27%2F%3E%3Cpath%20d%3D%27M0%2028%20L3%2025%20L6%2028%20L3%2031%20Z%27%2F%3E%3Cpath%20d%3D%27M50%2028%20L53%2025%20L56%2028%20L53%2031%20Z%27%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");background-size:56px 56px;color:#fff;border:2px solid #c9a227;text-shadow:0 1px 3px rgba(0,0,0,.55)}
 .row.aktif .ikon{color:#f2c94c}
+/* Penanda meteran: shalat berikutnya jauh lebih besar */
+.row.aktif{padding:2.2vh 1.6vw 2.2vh 2.2vw;box-shadow:0 6px 22px rgba(18,38,80,.45)}
+.row.aktif .ikon{font-size:4.6vh}
+.row.aktif .nama{font-size:3.9vh;font-weight:bold;letter-spacing:.5px}
+.row.aktif .waktu{font-size:6.2vh;color:#f2c94c;line-height:1.05}
+.row.aktif::before{content:"";position:absolute;left:0;top:50%;transform:translateY(-50%);border-top:2.2vh solid transparent;border-bottom:2.2vh solid transparent;border-left:1.6vw solid #f2c94c;filter:drop-shadow(2px 0 3px rgba(0,0,0,.5))}
+.row.aktif::after{content:"";position:absolute;right:.55vw;top:8%;bottom:8%;width:.9vw;background:repeating-linear-gradient(to bottom,#f2c94c 0 3px,transparent 3px 12px);opacity:.9;border-right:3px solid #f2c94c}
 /* Tengah: jam analog */
 .tengah{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.2vh;min-height:0}
 .analogWrap{position:relative;width:min(34vw,58vh);height:min(34vw,58vh)}
