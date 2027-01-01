@@ -35,6 +35,13 @@ h2{font-size:3.2vh;color:#14201a;margin-bottom:1.6vh;text-align:center}
 .info{font-size:2.9vh;line-height:1.5;white-space:pre-wrap;color:#17211b;background:rgba(255,255,255,.36);text-shadow:0 1px 6px rgba(255,255,255,.85)}
 .infoWrap{display:flex;flex-direction:column;gap:1.5vw;min-height:0}.infoWrap .info{flex:1;overflow:hidden}
 .info h2{text-align:left}
+#pengumuman{font-size:2.35vh;line-height:1.38}
+.donasiJudul{font-size:3.5vh;font-weight:bold;color:#0b4d2e;line-height:1.15}
+.donasiSub{font-size:2.15vh;margin:.3vh 0 .8vh}
+.donasiBaris{margin:.45vh 0}.donasiBaris b{color:#6d5510}
+.donasiRek{margin-top:.8vh;font-weight:bold;color:#0b4d2e}
+.donasiInfo{font-size:2.15vh}
+.donasiHadits{margin-top:.9vh;font-size:2vh;font-style:italic;line-height:1.35;color:#33413a}
 .kajianLabel{font-size:2.2vh;font-weight:bold;color:#6d5510;text-transform:uppercase;letter-spacing:.5px}
 .kajianJudul{font-size:3.4vh;font-weight:bold;line-height:1.2;margin:.4vh 0}
 .kajianMeta{font-size:2.5vh;line-height:1.35}
@@ -130,21 +137,26 @@ out.isya=noon+hourAngle(18,jd);
 for(var k in out) out[k]=fixHour(out[k]+TZ-LON/15);
 return out}
 
-var DEFAULT={nama:"Masjid Imam Syafi'i",kota:"Probolinggo",koreksi:0,dataVer:2,
+var DEFAULT={nama:"Masjid Imam Syafi'i",kota:"Probolinggo",koreksi:0,dataVer:3,
 kajianMode:1,kajian:"",
-pengumuman:"Lokasi: Jl. Basuki Rahmat, Gang 1 (Depan Ps. Mangunharjo), Belakang Makam Putuk, Kota Probolinggo.\n\n\u201cBarangsiapa menempuh jalan untuk mencari ilmu, maka Allah akan mudahkan baginya jalan menuju surga.\u201d (HR. Muslim no. 2699)",
-marquee:"Salurkan infaq terbaik Anda melalui BSI 2277005522 a.n. Masjid Imam Syafi'i Probolinggo  •  Info lebih lanjut: 0813 3051 1002  •  Instagram/Facebook/YouTube: dkmmaisprob",
+pengumuman:"DONASI RAMADHAN 1448 H\nBisa berupa makanan dan minuman siap saji atau uang dengan minimal tertera. Terbuka menerima donasi berapapun.\nTakjil Rp200.000/orang \u2014 atau setara 25 kue & minuman manis \u2022 kode unik Rp.XXX.001\nIfthar Rp300.000/orang \u2014 atau setara 25 kotak makanan berat \u2022 kode unik Rp.XXX.002\nSahur Rp350.000/orang \u2014 atau setara 25 kotak makanan berat \u2022 kode unik Rp.XXX.003\n\u201cBarangsiapa yang memberi buka orang puasa, maka baginya pahala semisalnya tanpa mengurangi pahala orang yang berpuasa sedikitpun.\u201d (HR. Tirmizi 807, Ibnu Majah 1746)",
+marquee:"\u201cBarangsiapa yang memberi buka orang puasa, maka baginya pahala semisalnya tanpa mengurangi pahala orang yang berpuasa sedikitpun.\u201d (HR. Tirmizi 807, Ibnu Majah 1746)  \u2022  Donasi Ramadhan 1448 H: BSI 2277005522 a.n. Masjid Imam Syafi'i Probolinggo  \u2022  Info: 0812 4963 001 / 0812 5212 4155  \u2022  IG/FB/YT: dkmmaisprob",
 iq:{subuh:15,dzuhur:10,ashar:10,maghrib:5,isya:10},bg:1,bgJeda:30};
 var cfg=JSON.parse(JSON.stringify(DEFAULT));
 try{var simpan=localStorage.getItem("jadwalShalatTV");
 if(simpan){cfg=JSON.parse(simpan);
  // Migrasi isi bawaan lama (placeholder) ke isi poster; teks ubahan pengguna dipertahankan.
  if(cfg.kajian==="Jadwal kajian dapat diatur di Pengaturan.")cfg.kajian="";
- if(cfg.pengumuman==="Pengumuman dapat diatur di Pengaturan.")cfg.pengumuman=DEFAULT.pengumuman;
- if(cfg.marquee==="Selamat datang di Masjid Imam Syafi'i Probolinggo. Tulisan berjalan ini dapat diatur di Pengaturan.")cfg.marquee=DEFAULT.marquee;
+ var pengumumanLama="Lokasi: Jl. Basuki Rahmat, Gang 1 (Depan Ps. Mangunharjo), Belakang Makam Putuk, Kota Probolinggo.\n\n\u201cBarangsiapa menempuh jalan untuk mencari ilmu, maka Allah akan mudahkan baginya jalan menuju surga.\u201d (HR. Muslim no. 2699)";
+ var marqueeLama="Salurkan infaq terbaik Anda melalui BSI 2277005522 a.n. Masjid Imam Syafi'i Probolinggo  \u2022  Info lebih lanjut: 0813 3051 1002  \u2022  Instagram/Facebook/YouTube: dkmmaisprob";
+ var pengumumanDonasiLama=DEFAULT.pengumuman.replace(/\n\u201cBarangsiapa[\s\S]*$/,"")+"\nBSI 2277005522 a.n. Masjid Imam Syafi'i Probolinggo\nInfo: 0812 4963 001 / 0812 5212 4155 \u2022 IG/FB/YT dkmmaisprob";
+ if(cfg.pengumuman==="Pengumuman dapat diatur di Pengaturan."||cfg.pengumuman===pengumumanLama||cfg.pengumuman===pengumumanDonasiLama)cfg.pengumuman=DEFAULT.pengumuman;
+ if(cfg.marquee==="Selamat datang di Masjid Imam Syafi'i Probolinggo. Tulisan berjalan ini dapat diatur di Pengaturan."||cfg.marquee===marqueeLama)cfg.marquee=DEFAULT.marquee;
+ if(cfg.marquee)cfg.marquee=cfg.marquee.replace(/^Lokasi: Jl\. Basuki Rahmat[^\u2022]*\u2022\s*/,"");
+ if(cfg.pengumuman&&cfg.pengumuman!==DEFAULT.pengumuman)cfg.pengumuman=cfg.pengumuman.replace(/^Lokasi: Jl\. Basuki Rahmat[^\n]*\n+/,"");
  if(cfg.kajianMode===undefined)cfg.kajianMode=(cfg.kajian&&cfg.kajian.trim())?0:1;
  for(var k in DEFAULT)if(cfg[k]===undefined)cfg[k]=DEFAULT[k];
- cfg.dataVer=2}}catch(e){}
+ cfg.dataVer=3}}catch(e){}
 
 // Jadwal kajian rutin DKM Masjid Imam Syafi'i Probolinggo (poster Mas, 1 Jan 2027).
 // hari: 0=Ahad .. 6=Sabtu; pekan: null=tiap pekan, atau daftar pekan dalam bulan.
@@ -210,7 +222,16 @@ var now=new Date(), jd=hitungJadwal(now);
 document.getElementById("namaMasjid").textContent=cfg.nama;
 document.getElementById("kota").textContent=cfg.kota;
 renderKajian(now);
-document.getElementById("pengumuman").textContent=cfg.pengumuman;
+var elPeng=document.getElementById("pengumuman");
+if(cfg.pengumuman===DEFAULT.pengumuman){
+ var donasiHtml='<div class="donasiJudul">Donasi Ramadhan 1448 H</div>'+
+ '<div class="donasiSub">Bisa berupa makanan dan minuman siap saji atau uang dengan minimal tertera. <b>Terbuka menerima donasi berapapun.</b></div>'+
+ '<div class="donasiBaris"><b>Takjil</b> Rp200.000/orang \u2014 atau setara 25 kue &amp; minuman manis \u2022 kode unik <b>Rp.XXX.001</b></div>'+
+ '<div class="donasiBaris"><b>Ifthar</b> Rp300.000/orang \u2014 atau setara 25 kotak makanan berat \u2022 kode unik <b>Rp.XXX.002</b></div>'+
+ '<div class="donasiBaris"><b>Sahur</b> Rp350.000/orang \u2014 atau setara 25 kotak makanan berat \u2022 kode unik <b>Rp.XXX.003</b></div>'+
+ '<div class="donasiHadits">\u201cBarangsiapa yang memberi buka orang puasa, maka baginya pahala semisalnya tanpa mengurangi pahala orang yang berpuasa sedikitpun.\u201d (HR. Tirmizi 807, Ibnu Majah 1746)</div>';
+ if(elPeng.innerHTML!==donasiHtml)elPeng.innerHTML=donasiHtml;
+}else if(elPeng.textContent!==cfg.pengumuman)elPeng.textContent=cfg.pengumuman;
 var mq=document.getElementById("marquee");
 if(mq.textContent!==cfg.marquee)mq.textContent=cfg.marquee;
 var hari=["Ahad","Senin","Selasa","Rabu","Kamis","Jumat","Sabtu"];
