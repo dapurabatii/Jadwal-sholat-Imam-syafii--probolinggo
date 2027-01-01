@@ -15,7 +15,11 @@ main{display:grid;grid-template-columns:34% 36% 30%;gap:1.5vw;padding:2vh 3vw;he
 #tirai{position:fixed;inset:0;background:linear-gradient(180deg,rgba(255,255,255,.18),rgba(255,255,255,.05) 45%,rgba(255,255,255,.22));z-index:1}
 header,main,footer,#btnSet{position:relative;z-index:2}
 .panel{background:rgba(255,255,255,.52);border:2px solid rgba(20,20,20,.35);border-radius:18px;padding:2.2vh 1.6vw;backdrop-filter:blur(8px);box-shadow:0 8px 30px rgba(20,20,20,.18)}
-.panelJam{background:transparent;backdrop-filter:none;box-shadow:none}
+.kolomJam{display:flex;flex-direction:column;gap:1.5vh;min-height:0}
+.panelJam{background:transparent;backdrop-filter:none;box-shadow:none;flex:1}
+.panelHijri{background:rgba(255,255,255,.36);text-align:center;padding:1.8vh 1.2vw}
+.hijriLabel{font-size:2.2vh;font-weight:bold;color:#33413a;text-transform:uppercase;letter-spacing:1px}
+.hijriBesar{font-size:4.8vh;font-weight:bold;color:#6d5510;line-height:1.2;margin-top:.4vh;text-shadow:0 1px 6px rgba(255,255,255,.85)}
 .panelJam .jam{text-shadow:0 2px 6px rgba(255,255,255,.95),0 0 22px rgba(255,255,255,.85),0 3px 14px rgba(0,0,0,.35)}
 .panelJam .berikut{font-weight:bold;color:#14201a;text-shadow:0 1px 5px rgba(255,255,255,.95),0 0 16px rgba(255,255,255,.85),0 2px 10px rgba(0,0,0,.3)}
 .panelJam .hitungan{text-shadow:0 2px 6px rgba(255,255,255,.95),0 0 20px rgba(255,255,255,.85),0 3px 12px rgba(0,0,0,.35)}
@@ -56,9 +60,10 @@ input,textarea{width:100%;font-size:2.6vh;padding:1vh;border-radius:8px;border:2
 <div class="tanggal"><div id="tglMasehi"></div><div class="hijri" id="tglHijri"></div></div>
 </header>
 <main>
-<section class="panel panelJam"><div class="jam" id="jam">--:--:--</div>
+<div class="kolomJam"><section class="panel panelJam"><div class="jam" id="jam">--:--:--</div>
 <div class="berikut" id="berikut"></div><div class="hitungan" id="hitungan"></div>
 <div class="iqamah" id="iqamah"></div></section>
+<section class="panel panelHijri"><div class="hijriLabel">Tanggal Hijriah</div><div class="hijriBesar" id="tglHijriBesar"></div></section></div>
 <section class="panel"><h2>Jadwal Shalat Hari Ini</h2><div id="jadwal"></div></section>
 <div class="infoWrap"><section class="panel info"><h2>Jadwal Kajian</h2><div id="kajian"></div></section>
 <section class="panel info"><h2>Pengumuman</h2><div id="pengumuman"></div></section></div>
@@ -184,6 +189,18 @@ var NAMA=[["subuh","Subuh"],["syuruq","Syuruq"],["dzuhur","Dzuhur"],["ashar","As
 function fmt(jamDesimal){var m=Math.round(jamDesimal*60)%1440;if(m<0)m+=1440;
 var h=Math.floor(m/60),mm=m%60;return (h<10?"0":"")+h+":"+(mm<10?"0":"")+mm}
 function keMenit(j){return Math.round(j*60)+Number(cfg.koreksi||0)}
+function hijriManual(now){
+var bulanH=["Muharram","Safar","Rabiulawal","Rabiulakhir","Jumadilawal","Jumadilakhir","Rajab","Syaban","Ramadhan","Syawal","Zulkaidah","Zulhijah"];
+var jd=Math.floor(Date.UTC(now.getFullYear(),now.getMonth(),now.getDate())/864e5)+2440589;
+var l=jd-1948440+10632, n=Math.floor((l-1)/10631); l=l-10631*n+354;
+var j=Math.floor((10985-l)/5316)*Math.floor(50*l/17719)+Math.floor(l/5670)*Math.floor(43*l/15238);
+l=l-Math.floor((30-j)/15)*Math.floor(17719*j/50)-Math.floor(j/16)*Math.floor(15238*j/43)+29;
+var m=Math.floor(24*l/709), d=l-Math.floor(709*m/24), y=30*n+j-30;
+return d+" "+bulanH[m-1]+" "+y+" H"}
+function tanggalHijriah(now){
+try{var t=new Intl.DateTimeFormat("id-ID-u-ca-islamic",{day:"numeric",month:"long",year:"numeric"}).format(now);
+if(t&&/\d/.test(t))return t}catch(e){}
+return hijriManual(now)}
 function render(){
 var now=new Date(), jd=hitungJadwal(now);
 document.getElementById("namaMasjid").textContent=cfg.nama;
@@ -195,9 +212,9 @@ if(mq.textContent!==cfg.marquee)mq.textContent=cfg.marquee;
 var hari=["Ahad","Senin","Selasa","Rabu","Kamis","Jumat","Sabtu"];
 var bulan=["Januari","Februari","Maret","April","Mei","Juni","Juli","Agustus","September","Oktober","November","Desember"];
 document.getElementById("tglMasehi").textContent=hari[now.getDay()]+", "+now.getDate()+" "+bulan[now.getMonth()]+" "+now.getFullYear();
-try{document.getElementById("tglHijri").textContent=
-new Intl.DateTimeFormat("id-ID-u-ca-islamic",{day:"numeric",month:"long",year:"numeric"}).format(now)}
-catch(e){document.getElementById("tglHijri").textContent=""}
+var hijriTxt=tanggalHijriah(now);
+document.getElementById("tglHijri").textContent=hijriTxt;
+document.getElementById("tglHijriBesar").textContent=hari[now.getDay()]+", "+hijriTxt;
 var p=function(n){return (n<10?"0":"")+n};
 document.getElementById("jam").textContent=p(now.getHours())+":"+p(now.getMinutes())+":"+p(now.getSeconds());
 var nowMin=now.getHours()*60+now.getMinutes()+now.getSeconds()/60;
