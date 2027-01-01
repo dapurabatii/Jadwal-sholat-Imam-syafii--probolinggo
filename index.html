@@ -5,7 +5,7 @@
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:#eef2ee;position:relative;color:#17211b;font-family:Arial,Helvetica,sans-serif;height:100vh;overflow:hidden}
-header{display:flex;justify-content:space-between;align-items:center;padding:2vh 3vw 1vh;background:rgba(255,255,255,.55);border-bottom:2px solid rgba(20,20,20,.35);backdrop-filter:blur(6px)}
+header{display:flex;justify-content:space-between;align-items:center;padding:2vh 3vw 1vh;background:rgba(255,255,255,.45);border-bottom:2px solid rgba(20,20,20,.35);backdrop-filter:blur(6px)}
 .brand{display:flex;align-items:center;gap:1.2vw}.logo{height:11vh;width:11vh;border-radius:50%;object-fit:cover;border:2px solid rgba(20,20,20,.35)}h1{font-size:5.2vh;color:#14201a;letter-spacing:.5px;text-shadow:0 1px 6px rgba(255,255,255,.8)}
 .kota{font-size:3vh;color:#33413a}
 .tanggal{text-align:right;font-size:2.8vh;line-height:1.35;color:#17211b;text-shadow:0 1px 6px rgba(255,255,255,.85)}
@@ -14,7 +14,7 @@ main{display:grid;grid-template-columns:34% 36% 30%;gap:1.5vw;padding:2vh 3vw;he
 #bg1,#bg2{position:fixed;inset:0;background-size:cover;background-position:center;opacity:0;transition:opacity 2.5s ease;z-index:0}
 #tirai{position:fixed;inset:0;background:linear-gradient(180deg,rgba(255,255,255,.18),rgba(255,255,255,.05) 45%,rgba(255,255,255,.22));z-index:1}
 header,main,footer,#btnSet{position:relative;z-index:2}
-.panel{background:rgba(255,255,255,.62);border:2px solid rgba(20,20,20,.35);border-radius:18px;padding:2.2vh 1.6vw;backdrop-filter:blur(8px);box-shadow:0 8px 30px rgba(20,20,20,.18)}
+.panel{background:rgba(255,255,255,.52);border:2px solid rgba(20,20,20,.35);border-radius:18px;padding:2.2vh 1.6vw;backdrop-filter:blur(8px);box-shadow:0 8px 30px rgba(20,20,20,.18)}
 .jam{font-size:11vh;font-weight:bold;text-align:center;color:#101713;letter-spacing:2px;margin-top:2vh;text-shadow:0 2px 10px rgba(255,255,255,.9)}
 .berikut{text-align:center;font-size:3.4vh;margin-top:2vh;color:#2e3d35}
 .hitungan{text-align:center;font-size:6.5vh;font-weight:bold;color:#7a5c00;margin-top:1vh;text-shadow:0 1px 8px rgba(255,255,255,.9)}
@@ -23,10 +23,10 @@ h2{font-size:3.2vh;color:#14201a;margin-bottom:1.6vh;text-align:center}
 .row{display:flex;justify-content:space-between;align-items:center;padding:1.15vh 1vw;border-radius:12px;font-size:3.9vh;color:#17211b}
 .row .waktu{font-weight:bold}
 .row.aktif{background:rgba(20,20,20,.82);color:#fff;border:2px solid rgba(20,20,20,.35)}
-.info{font-size:2.9vh;line-height:1.5;white-space:pre-wrap;color:#17211b}
+.info{font-size:2.9vh;line-height:1.5;white-space:pre-wrap;color:#17211b;background:rgba(255,255,255,.36);text-shadow:0 1px 6px rgba(255,255,255,.85)}
+.infoWrap{display:flex;flex-direction:column;gap:1.5vw;min-height:0}.infoWrap .info{flex:1;overflow:hidden}
 .info h2{text-align:left}
-.pengumuman{margin-top:2.5vh}
-footer{height:8vh;background:rgba(255,255,255,.65);border-top:2px solid rgba(20,20,20,.35);overflow:hidden;display:flex;align-items:center;backdrop-filter:blur(8px)}
+footer{height:8vh;background:rgba(255,255,255,.5);border-top:2px solid rgba(20,20,20,.35);overflow:hidden;display:flex;align-items:center;backdrop-filter:blur(8px)}
 .marquee{white-space:nowrap;font-size:3.6vh;color:#14201a;font-weight:bold;animation:jalan 30s linear infinite;padding-left:100%}
 @keyframes jalan{from{transform:translateX(0)}to{transform:translateX(-100%)}}
 button{background:rgba(255,255,255,.75);color:#14201a;border:2px solid rgba(20,20,20,.35);border-radius:10px;font-size:2.4vh;font-weight:bold;padding:1vh 1.4vw;cursor:pointer}
@@ -50,8 +50,8 @@ input,textarea{width:100%;font-size:2.6vh;padding:1vh;border-radius:8px;border:2
 <div class="berikut" id="berikut"></div><div class="hitungan" id="hitungan"></div>
 <div class="iqamah" id="iqamah"></div></section>
 <section class="panel"><h2>Jadwal Shalat Hari Ini</h2><div id="jadwal"></div></section>
-<section class="panel info"><h2>Jadwal Kajian</h2><div id="kajian"></div>
-<div class="pengumuman"><h2>Pengumuman</h2><div id="pengumuman"></div></div></section>
+<div class="infoWrap"><section class="panel info"><h2>Jadwal Kajian</h2><div id="kajian"></div></section>
+<section class="panel info"><h2>Pengumuman</h2><div id="pengumuman"></div></section></div>
 </main>
 <button id="btnSet">⚙ Pengaturan</button>
 <footer><div class="marquee" id="marquee"></div></footer>
