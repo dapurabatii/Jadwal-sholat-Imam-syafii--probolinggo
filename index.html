@@ -198,8 +198,12 @@ l=l-Math.floor((30-j)/15)*Math.floor(17719*j/50)-Math.floor(j/16)*Math.floor(152
 var m=Math.floor(24*l/709), d=l-Math.floor(709*m/24), y=30*n+j-30;
 return d+" "+bulanH[m-1]+" "+y+" H"}
 function tanggalHijriah(now){
-try{var t=new Intl.DateTimeFormat("id-ID-u-ca-islamic",{day:"numeric",month:"long",year:"numeric"}).format(now);
-if(t&&/\d/.test(t))return t}catch(e){}
+var bulanH=["Muharram","Safar","Rabiulawal","Rabiulakhir","Jumadilawal","Jumadilakhir","Rajab","Syaban","Ramadhan","Syawal","Zulkaidah","Zulhijah"];
+try{var parts=new Intl.DateTimeFormat("en-u-ca-islamic",{day:"numeric",month:"numeric",year:"numeric"}).formatToParts(now);
+var d=0,m=0,y=0;
+for(var i=0;i<parts.length;i++){var v=parseInt(parts[i].value,10);
+if(parts[i].type==="day")d=v;else if(parts[i].type==="month")m=v;else if(parts[i].type==="year")y=v}
+if(d>=1&&d<=30&&m>=1&&m<=12&&y>0)return d+" "+bulanH[m-1]+" "+y+" H"}catch(e){}
 return hijriManual(now)}
 function render(){
 var now=new Date(), jd=hitungJadwal(now);
