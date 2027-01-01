@@ -9,8 +9,8 @@ body{background:#eef2ee;position:relative;color:#17211b;font-family:Arial,Helvet
 #tirai{position:fixed;inset:0;background:linear-gradient(180deg,rgba(255,255,255,.18),rgba(255,255,255,.05) 45%,rgba(255,255,255,.22));z-index:1}
 main,footer,#btnSet{position:relative;z-index:2}
 main{display:grid;grid-template-columns:19% 37% 44%;gap:1.2vw;padding:2vh 2vw 1.5vh;height:calc(100vh - 8vh)}
-.panel{background:rgba(255,255,255,.45);border:2px solid rgba(20,20,20,.35);border-radius:18px;padding:2vh 1.2vw;backdrop-filter:blur(8px);box-shadow:0 8px 30px rgba(20,20,20,.18)}
-h2{font-size:3vh;color:#14201a;margin-bottom:1.4vh;text-align:center}
+.panel{background:rgba(255,252,245,.93);border:1px solid rgba(18,38,80,.4);border-radius:18px;padding:0 1.2vw 2vh;overflow:hidden;box-shadow:0 8px 30px rgba(20,20,20,.22)}
+h2{font-size:3vh;color:#fff;background:#122650;margin:0 -1.2vw 1.4vh;padding:1.3vh 1.2vw;text-align:center;letter-spacing:.5px}
 /* Kolom jadwal tegak kiri */
 .jadwalCol{display:flex;flex-direction:column}
 #jadwal{flex:1;display:flex;flex-direction:column;justify-content:space-evenly}
@@ -19,7 +19,7 @@ h2{font-size:3vh;color:#14201a;margin-bottom:1.4vh;text-align:center}
 .row .namaWaktu{display:flex;flex-direction:column;line-height:1.15}
 .row .nama{font-size:2.7vh}
 .row .waktu{font-size:4.2vh;font-weight:bold}
-.row.aktif{background:rgba(20,20,20,.85);color:#fff;border:2px solid rgba(20,20,20,.35)}
+.row.aktif{background:#122650;color:#fff;border:2px solid #122650}
 .row.aktif .ikon{color:#f2c94c}
 /* Tengah: jam analog */
 .tengah{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.2vh;min-height:0}
@@ -39,16 +39,16 @@ h1{font-size:4.8vh;color:#14201a;letter-spacing:.5px;line-height:1.1;text-shadow
 .kota{font-size:2.7vh;color:#33413a}
 .tanggal{text-align:right;font-size:2.5vh;line-height:1.35;color:#17211b;text-shadow:0 1px 6px rgba(255,255,255,.85)}
 .hijri{color:#6d5510;font-weight:bold;font-size:3vh}
-.info{font-size:2.7vh;line-height:1.45;white-space:pre-wrap;color:#17211b;background:rgba(255,255,255,.36);text-shadow:0 1px 6px rgba(255,255,255,.85)}
+.info{font-size:2.7vh;line-height:1.45;white-space:pre-wrap;color:#17211b}
 .infoWrap{display:flex;flex-direction:column;gap:1.5vh;flex:1;min-height:0}
 .infoWrap .info{flex:1;overflow:hidden}
 .info h2{text-align:left}
 #pengumuman{font-size:2.2vh;line-height:1.35}
-.donasiJudul{font-size:3.3vh;font-weight:bold;color:#0b4d2e;line-height:1.15}
+.donasiJudul{font-size:3.3vh;font-weight:bold;color:#122650;line-height:1.15}
 .donasiSub{font-size:2vh;margin:.3vh 0 .7vh}
 .donasiBaris{margin:.4vh 0}.donasiBaris b{color:#6d5510}
 .donasiHadits{margin-top:.8vh;font-size:1.9vh;font-style:italic;line-height:1.35;color:#33413a}
-.kajianLabel{font-size:2.1vh;font-weight:bold;color:#6d5510;text-transform:uppercase;letter-spacing:.5px}
+.kajianLabel{font-size:2.1vh;font-weight:bold;color:#122650;text-transform:uppercase;letter-spacing:.5px}
 .kajianJudul{font-size:3.2vh;font-weight:bold;line-height:1.2;margin:.4vh 0}
 .kajianMeta{font-size:2.4vh;line-height:1.35}
 .kajianDaftar{margin-top:.9vh;border-top:2px solid rgba(20,20,20,.25);padding-top:.7vh;font-size:1.75vh;line-height:1.45;overflow:hidden;column-count:2;column-gap:1vw}
@@ -60,7 +60,7 @@ button{background:rgba(255,255,255,.75);color:#14201a;border:2px solid rgba(20,2
 button:focus,input:focus,textarea:focus{outline:4px solid #2b2b2b;outline-offset:2px}
 #btnSet{position:absolute;right:1vw;bottom:9vh;opacity:.92;z-index:3}
 #pengaturan{display:none;position:absolute;inset:0;background:rgba(248,248,246,.96);color:#17211b;z-index:10;padding:3vh 4vw;overflow-y:auto}
-#pengaturan h2{text-align:left;font-size:4vh}
+#pengaturan h2{text-align:left;font-size:4vh;margin:0 0 1.4vh;border-radius:12px}
 label{display:block;font-size:2.4vh;margin:1.6vh 0 .5vh;color:#33413a}
 input,textarea{width:100%;font-size:2.6vh;padding:1vh;border-radius:8px;border:2px solid rgba(20,20,20,.35);background:#fff;color:#111}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:0 3vw}
